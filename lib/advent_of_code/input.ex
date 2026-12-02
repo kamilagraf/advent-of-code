@@ -45,6 +45,9 @@ defmodule AdventOfCode.Input do
   defp from_cache!(day, year), do: File.read!(cache_path(day, year))
 
   defp download!(day, year) do
+    # Mix tasks don't start the app's dependencies, so Req's Finch pool may not be running.
+    {:ok, _} = Application.ensure_all_started(:req)
+
     {:ok, %{status: 200, body: input}} =
       Req.get("https://adventofcode.com/#{year}/day/#{day}/input", headers: headers())
 
