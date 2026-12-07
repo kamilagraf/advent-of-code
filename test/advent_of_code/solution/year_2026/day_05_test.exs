@@ -6,21 +6,16 @@ defmodule AdventOfCode.Solution.Year2026.Day05Test do
   setup do
     [
       input: """
+      [9] [*9] [/2] [1->9] [oct] [bksp]
       """
     ]
   end
 
-  @tag :skip
   test "part1", %{input: input} do
-    result = part1(input)
-
-    assert result
+    assert part1(input) == 4268
   end
 
-  @tag :skip
   test "part2", %{input: input} do
-    result = part2(input)
-
-    assert result
+    assert part2(input) == 35_332_647
   end
 end
