@@ -6,21 +6,49 @@ defmodule AdventOfCode.Solution.Year2026.Day04Test do
   setup do
     [
       input: """
+      rgbrgbrgbr
+      ?rv
+      o??v???y
+      ??bg?v??
+      ??b?????
+      ???
       """
     ]
   end
 
-  @tag :skip
   test "part1", %{input: input} do
-    result = part1(input)
+    assert part1(input) == 16
 
-    assert result
+    for {barcode, expected} <- [
+          {"rgbrgbrgbr", 3},
+          {"?rv", 2},
+          {"o??v???y", 5},
+          {"??bg?v??", 4},
+          {"??b?????", 1},
+          {"???", 1}
+        ] do
+      assert part1(barcode) == expected, "#{barcode} should need #{expected}"
+    end
   end
 
-  @tag :skip
-  test "part2", %{input: input} do
-    result = part2(input)
+  test "part2" do
+    input = """
+    rro??
+    ?g
+    ?g???
+    ??r?????
+    ??g?
+    ??
+    yy?v?o
+    ???v
+    b?g??
+    ?y??v?or
+    ????r?o
+    ??
+    ?????
+    ?r??v?r
+    """
 
-    assert result
+    assert part2(input) == 16
   end
 end
